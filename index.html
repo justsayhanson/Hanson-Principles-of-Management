@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principles of Management — CBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14162e;
+    --navy-2:#1e2142;
+    --paper:#f8f8fb;
+    --paper-2:#eef0f7;
+    --gold:#16c79a;
+    --gold-2:#5eead4;
+    --ink:#16182c;
+    --ok:#22a06b;
+    --bad:#e5484d;
+    --line:#e1e2ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .screen{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;}
+  .screen.active{display:flex;}
+
+  /* ---------- Home ---------- */
+  #home{
+    background:var(--navy);
+    color:var(--paper);
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+    text-align:center;
+  }
+  .ladder{display:flex;gap:6px;margin:0 auto 28px;justify-content:center;}
+  .rung{width:10px;height:34px;border-radius:2px;background:var(--navy-2);border:1px solid var(--gold);animation:rungFill 2.4s ease-in-out infinite;}
+  .rung:nth-child(1){animation-delay:0s;}
+  .rung:nth-child(2){animation-delay:.18s;}
+  .rung:nth-child(3){animation-delay:.36s;}
+  .rung:nth-child(4){animation-delay:.54s;}
+  .rung:nth-child(5){animation-delay:.72s;}
+  .rung:nth-child(6){animation-delay:.9s;}
+  @keyframes rungFill{
+    0%, 92%, 100%{background:var(--navy-2); box-shadow:none;}
+    30%, 60%{background:var(--gold); box-shadow:0 0 10px var(--gold);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rung{animation:none;background:var(--gold);}
+  }
+  #home .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold-2);
+    margin-bottom:14px;
+  }
+  #home h1{font-size:clamp(28px,7vw,44px);font-weight:600;line-height:1.15;margin-bottom:10px;}
+  #home p.sub{color:#c8cede;font-size:15px;max-width:420px;margin:0 auto 26px;line-height:1.5;}
+  input#nameInput{
+    width:100%;max-width:320px;
+    padding:14px 16px;
+    border-radius:8px;
+    border:1px solid #3a4b6e;
+    background:#1f2f4d;
+    color:var(--paper);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:15px;
+    margin-bottom:16px;
+  }
+  input#nameInput::placeholder{color:#7f8bab;}
+  .btn{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding:13px 28px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-gold{background:var(--gold);color:var(--navy);}
+  .btn-gold:hover{background:var(--gold-2);}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid #3a4b6e;}
+  .btn-ghost:hover{border-color:var(--gold);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  #home .meta{font-size:12px;color:#8b95b4;margin-top:22px;font-family:'IBM Plex Mono',monospace;}
+  .creator-credit{font-size:11.5px;color:#5f6690;margin-top:22px;font-family:'IBM Plex Mono',monospace;line-height:1.7;}
+  .creator-credit a{color:var(--gold-2);text-decoration:none;}
+  .creator-credit a:hover{text-decoration:underline;}
+
+  /* mode select */
+  #modeSelect{background:var(--navy);color:var(--paper);align-items:center;justify-content:center;padding:32px 20px;text-align:center;}
+  .mode-cards{display:flex;flex-direction:column;gap:14px;width:100%;max-width:360px;}
+  .mode-card{
+    background:var(--navy-2);border:1.5px solid #333866;border-radius:14px;
+    padding:22px 20px;text-align:left;cursor:pointer;transition:border-color .15s ease, transform .12s ease;
+  }
+  .mode-card:hover{border-color:var(--gold);}
+  .mode-card:active{transform:scale(.98);}
+  .mode-card-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold-2);margin-bottom:8px;}
+  .mode-card-title{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin-bottom:8px;}
+  .mode-card-desc{font-size:13.5px;color:#b9c0da;line-height:1.5;}
+
+  /* ---------- Topic select ---------- */
+  #topics{background:var(--paper);padding:24px 18px 90px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 20px;}
+  .name-badge{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--navy);color:var(--gold-2);padding:6px 12px;border-radius:20px;}
+  .back{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+    color:var(--navy);background:none;border:none;cursor:pointer;padding:6px 4px;
+  }
+  .home-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+    letter-spacing:.02em;color:var(--gold-2);background:var(--navy);
+    border:none;padding:9px 16px;border-radius:20px;cursor:pointer;
+  }
+  .home-btn:hover{background:var(--navy-2);}
+  .home-btn:active{transform:scale(.96);}
+  #topics h2{font-size:22px;margin-bottom:4px;}
+  #topics p.hint{color:#5b5d75;font-size:13.5px;margin-bottom:22px;}
+  .topic-list{display:flex;flex-direction:column;gap:10px;}
+  .topic-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+  }
+  .topic-card:active{transform:scale(.99);}
+  .topic-card .t-left .t-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.08em;}
+  .topic-card .t-left .t-name{font-family:'Fraunces',serif;font-weight:600;font-size:16px;margin-top:2px;}
+  .topic-card .t-right{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8b8ea6;text-align:right;}
+  .fixed-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 18px;display:flex;gap:10px;}
+  .btn-navy{background:var(--navy);color:var(--paper);}
+  .btn-navy:hover{background:var(--navy-2);}
+
+  /* ---------- Quiz ---------- */
+  #quiz{background:var(--paper);}
+  .qtop{
+    background:var(--navy);color:var(--paper);
+    padding:16px 18px 14px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .qtop .row1{display:flex;justify-content:space-between;align-items:center;}
+  .qtop .back{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold-2);cursor:pointer;background:none;border:none;}
+  .qtop .prog{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#a9b2cb;}
+  .bar{height:4px;background:#2a3a5c;border-radius:2px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--gold);transition:width .25s ease;}
+  .qbody{flex:1;padding:22px 18px 110px;overflow-y:auto;}
+  .qkicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .qtext{font-family:'Fraunces',serif;font-weight:600;font-size:19px;line-height:1.4;margin-bottom:18px;}
+  .qnote{background:#e6faf3;border-left:3px solid var(--gold);padding:10px 12px;font-size:13.5px;color:#4c5470;border-radius:4px;margin-bottom:18px;line-height:1.5;}
+
+  .slots{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+
+  /* typed recall inputs */
+  .qinput-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .qinput-row .num{font-family:'IBM Plex Mono',monospace;color:#a39b7c;font-size:12px;width:18px;flex-shrink:0;}
+  .qinput{
+    flex:1;padding:11px 12px;border-radius:8px;border:1.5px solid var(--line);
+    font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;background:#fff;
+  }
+  .qinput:focus{outline:none;border-color:var(--gold);}
+  .qinput.correct{border-color:var(--ok);background:#eef6f1;color:var(--ok);}
+  .qinput.wrong{border-color:var(--bad);background:#fbeeec;color:var(--bad);}
+  .qinput:disabled{opacity:1;}
+
+  /* explain / flashcard */
+  .card-flip{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:20px;min-height:120px;
+  }
+  .answer-html{font-size:14.5px;line-height:1.65;color:#2b2b2b;}
+  .answer-html strong{color:var(--navy);}
+  .answer-html ul{margin:8px 0 8px 20px;}
+  .answer-html li{margin-bottom:4px;}
+  .answer-html p{margin-bottom:10px;}
+  .selfgrade{display:flex;gap:10px;margin-top:18px;}
+  .selfgrade button{flex:1;padding:13px;border-radius:8px;font-weight:600;font-size:14px;border:none;cursor:pointer;}
+  .sg-good{background:#e3efe6;color:var(--ok);}
+  .sg-bad{background:#f4e4e1;color:var(--bad);}
+
+  /* diagram */
+  .diagram-box{
+    background:#fff;border:1.5px dashed var(--line);border-radius:12px;
+    padding:28px 20px;text-align:center;color:#8b8ea6;font-size:13.5px;
+  }
+
+  /* diagram widget */
+  .diagram-widget{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:6px;}
+  .diagram-board{position:relative;width:min(300px,82vw);aspect-ratio:1/1;margin:0 auto;flex-shrink:0;}
+  .dcircle{
+    position:absolute;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:clamp(9px,2.6vw,11px);font-weight:600;padding:8%;line-height:1.25;
+    background:var(--navy-2);border:1.5px solid #333866;color:var(--paper);
+    cursor:pointer;transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  }
+  .dcircle .dplaceholder{opacity:.6;font-style:italic;font-weight:400;color:#aeb3d0;}
+  .dcircle.center{width:36%;height:36%;top:32%;left:32%;z-index:2;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--navy);font-weight:700;border:none;font-size:clamp(9px,2.9vw,12.5px);}
+  .dcircle.tl{width:26%;height:26%;top:16%;left:16%;}
+  .dcircle.tr{width:26%;height:26%;top:16%;right:16%;}
+  .dcircle.bl{width:26%;height:26%;bottom:16%;left:16%;}
+  .dcircle.br{width:26%;height:26%;bottom:16%;right:16%;}
+  .dcircle.filled{border-color:var(--gold-2);color:#fff;}
+  .dcircle.center.filled{color:var(--navy);}
+  .dcircle.correct{box-shadow:0 0 0 3px rgba(34,160,107,.55);}
+  .dcircle.wrong{box-shadow:0 0 0 3px rgba(229,72,77,.55);}
+  .dcircle.dragover{transform:scale(1.06);box-shadow:0 0 0 3px var(--gold-2);}
+  .diagram-board.static .dcircle{cursor:default;}
+  .dhint{font-size:12.5px;color:#5b5d75;text-align:center;margin:0;}
+  .diagram-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:320px;}
+  .dchip{
+    background:#fff;border:1.5px solid var(--line);border-radius:8px;
+    padding:9px 13px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:grab;
+    touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  }
+  .dchip.dragging{opacity:.35;}
+  .dchip.used{opacity:.3;pointer-events:none;}
+  .dchip-ghost{
+    position:fixed;top:0;left:0;z-index:1000;pointer-events:none;
+    transform:translate(-50%,-50%);box-shadow:0 10px 24px rgba(20,22,46,.3);
+  }
+
+  .qbottom{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 18px;}
+  .feedback{font-family:'IBM Plex Mono',monospace;font-size:12.5px;margin-bottom:10px;padding:8px 10px;border-radius:6px;}
+  .feedback.correct{background:#e3efe6;color:var(--ok);}
+  .feedback.wrong{background:#f4e4e1;color:var(--bad);}
+
+  /* ---------- Review / Results ---------- */
+  #results{background:var(--navy);color:var(--paper);align-items:center;justify-content:center;padding:32px 20px;text-align:center;}
+  #results .score{font-family:'Fraunces',serif;font-size:56px;font-weight:700;color:var(--gold);}
+  #results .score-sub{font-size:14px;color:#c8cede;margin-bottom:6px;}
+  #results .band{font-size:15px;margin:14px 0 26px;color:var(--paper);max-width:340px;}
+  #review{background:var(--paper);padding:20px 18px 30px;}
+  .rev-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+  .rev-item .rq{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:4px;}
+  .rev-item .rtext{font-weight:600;font-size:14.5px;margin-bottom:8px;}
+  .rev-item .rans{font-size:13.5px;line-height:1.55;color:#3a3a3a;}
+  .rev-item.correct{border-left:3px solid var(--ok);}
+  .rev-item.wrong{border-left:3px solid var(--bad);}
+  .rev-item.skip{border-left:3px solid #b3ac96;}
+  .rev-item.notstarted{border-left:3px solid #d8d3c4;opacity:.65;}
+  .rev-status{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:10px;float:right;}
+  .rev-status.correct{background:#e3efe6;color:var(--ok);}
+  .rev-status.wrong{background:#f4e4e1;color:var(--bad);}
+  .rev-status.skip{background:#e6faf3;color:#0f9e78;}
+  .rev-status.notstarted{background:#ede9dc;color:#a39b7c;}
+  .progress-header{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;}
+  .progress-header .pct{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--navy);}
+  .progress-header .plabel{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8b8ea6;}
+  .progress-bars{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .pbar-row{display:flex;align-items:center;gap:10px;font-size:13px;}
+  .pbar-row .pname{width:150px;flex-shrink:0;color:#3d3f58;}
+  .pbar-track{flex:1;height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden;}
+  .pbar-fill{height:100%;background:var(--gold);}
+  .pbar-row .pcount{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8b8ea6;width:44px;text-align:right;}
+
+  /* popup */
+  .popup-overlay{position:fixed;inset:0;background:rgba(20,22,46,.6);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;}
+  .popup-overlay.active{display:flex;}
+  .popup-box{background:#fff;border-radius:14px;padding:24px 22px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(20,22,46,.35);}
+  .popup-box .popup-icon{width:40px;height:40px;border-radius:50%;background:#fbeeec;color:var(--bad);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:20px;margin:0 auto 12px;}
+  .popup-msg{font-size:14.5px;color:var(--ink);line-height:1.5;}
+
+  footer.credit{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8b95b4;padding:18px;text-align:center;line-height:1.7;}
+  #review footer.credit{color:#9a927a;}
+
+  /* ---------- Desktop / tablet: constrain and center ---------- */
+  @media (min-width:701px){
+    body{background:var(--paper-2);}
+    #topics, #quiz, #review{max-width:640px;margin:0 auto;box-shadow:0 0 0 1px var(--line);}
+    #quiz{position:relative;}
+    .fixed-bottom, .qbottom{
+      left:50%;right:auto;
+      transform:translateX(-50%);
+      width:100%;max-width:640px;
+    }
+    .topic-card:hover{border-color:var(--gold);}
+    .mode-card:hover{border-color:var(--gold);}
+  }
+
+  /* ---------- Short / landscape screens: reclaim vertical space ---------- */
+  @media (orientation:landscape) and (max-height:520px){
+    #home, #modeSelect, #results{padding:14px 24px;}
+    .ladder{margin-bottom:10px;}
+    #home h1{font-size:22px;margin-bottom:6px;}
+    #home p.sub{margin-bottom:12px;font-size:13px;}
+    #home .meta{margin-top:10px;}
+    .mode-cards{flex-direction:row;gap:10px;}
+    .mode-card{padding:14px;}
+    .mode-card-title{font-size:16px;margin-bottom:4px;}
+    .mode-card-desc{font-size:11.5px;}
+    .qtop{padding:10px 18px 8px;gap:6px;}
+    .qbody{padding:14px 18px 96px;}
+    .qtext{font-size:16px;margin-bottom:12px;}
+    .qnote{margin-bottom:12px;}
+    #results .score{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="screen active">
+  <div class="ladder">
+    <div class="rung"></div><div class="rung"></div><div class="rung"></div>
+    <div class="rung"></div><div class="rung"></div><div class="rung"></div>
+  </div>
+  <div class="eyebrow">CBT · Past Questions</div>
+  <h1>Principles of Management</h1>
+  <p class="sub">30 questions across 6 sets, straight from the lecturer's past questions and the answers he gave us. Note: Use the exact wording</p>
+  <input type="text" id="nameInput" placeholder="Enter your name *" required onkeydown="if(event.key==='Enter') startApp();">
+  <div id="nameError" style="color:#e2a08c;font-size:12.5px;margin:-10px 0 14px;display:none;">Please enter your name to continue.</div>
+  <button class="btn btn-gold" id="beginBtn" onclick="startApp()">Begin</button>
+  <div class="creator-credit">
+    Hanson Solomon Michael · Law Student · University of Port Harcourt<br>
+    <a href="https://wa.me/2348033992837" target="_blank" rel="noopener">WhatsApp: 0803 399 2837</a> &nbsp;·&nbsp;
+    <a href="mailto:hansonsolomonmichael@gmail.com">hansonsolomonmichael@gmail.com</a>
+  </div>
+</div>
+
+<!-- ================= MODE SELECT ================= -->
+<div id="modeSelect" class="screen">
+  <div class="eyebrow">Step 2</div>
+  <h1 style="margin-bottom:10px;">Pick a mode</h1>
+  <p class="sub" style="margin-bottom:30px;">You can switch between the two anytime from the Sets screen.</p>
+  <div class="mode-cards">
+    <div class="mode-card" onclick="selectMode('study')">
+      <div class="mode-card-tag">STUDY MODE</div>
+      <div class="mode-card-title">Learn it first</div>
+      <div class="mode-card-desc">Flip through each answer, no typing required. Mark yourself Got It or Review Again.</div>
+    </div>
+    <div class="mode-card" onclick="selectMode('test')">
+      <div class="mode-card-tag">TEST MODE</div>
+      <div class="mode-card-title">Sit the exam</div>
+      <div class="mode-card-desc">Type every answer from memory, then reveal to see what's right and what's missing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TOPIC SELECT ================= -->
+<div id="topics" class="screen">
+  <div class="topbar">
+    <button class="home-btn" onclick="backToHome()">← Home</button>
+    <div class="name-badge" id="overallProg">0 / 30 done</div>
+  </div>
+  <h2 id="greetName" style="font-size:22px;margin-bottom:4px;"></h2>
+  <p class="hint" id="modeHint"></p>
+  <div class="topic-list" id="topicList"></div>
+  <div class="fixed-bottom">
+    <button class="btn btn-navy" style="flex:1;" onclick="showReview('topics')">View Overall Progress</button>
+  </div>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div id="quiz" class="screen">
+  <div class="qtop">
+    <div class="row1">
+      <button class="back" onclick="exitToTopics()">← Sets</button>
+      <span class="prog" id="quizProg"></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="quizBar"></div></div>
+  </div>
+  <div class="qbody" id="qbody"></div>
+  <div class="qbottom" id="qbottom"></div>
+</div>
+
+<!-- ================= RESULTS ================= -->
+<div id="results" class="screen">
+  <div class="score-sub">YOUR SCORE</div>
+  <div class="score" id="scoreNum">0/0</div>
+  <div class="band" id="scoreBand"></div>
+  <button class="btn btn-gold" onclick="showReview('results')">Review Answers</button>
+  <button class="btn btn-ghost" style="margin-top:10px;" onclick="goHome()">Back to Home</button>
+</div>
+
+<!-- ================= REVIEW ================= -->
+<div id="review" class="screen">
+  <div class="topbar" style="padding:20px 2px 6px;">
+    <button class="back" style="color:var(--navy);" id="reviewBackBtn" onclick="reviewBack()">← Back</button>
+    <span class="name-badge">Progress</span>
+  </div>
+  <div id="reviewHeader"></div>
+  <div id="reviewList"></div>
+  <footer class="credit">Hanson Solomon Michael · Law Student · University of Port Harcourt<br>
+    <a href="https://wa.me/2348033992837" target="_blank" rel="noopener" style="color:inherit;">WhatsApp: 0803 399 2837</a> ·
+    <a href="mailto:hansonsolomonmichael@gmail.com" style="color:inherit;">hansonsolomonmichael@gmail.com</a>
+  </footer>
+</div>
+
+<!-- ================= POPUP ================= -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-box">
+    <div class="popup-icon">!</div>
+    <div class="popup-msg" id="popupMsg"></div>
+    <button class="btn btn-navy" style="width:100%;margin-top:16px;" onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION DATA — verbatim from lecturer's past questions
+   ============================================================ */
+const SETS = [
+{ id:1, title:"Principles & Management Development", qs:[
+  {id:'1a', q:"Explain the Nature of Principles of Management.", type:'list',
+    items:["Universal Application","Experiment & Practice","General guideline","Flexibility","Behavioral aspect","Contingency","Cause & Effect Relationship"]},
+  {id:'1b', q:"Explain the Nature and Principles of Management with Examples.", type:'list',
+    items:["Universal Process","Production Factor","Goal Oriented","Supreme in Thought & Deed","Authority & Structure","Profession","Process"],
+    note:"These are the Principles (as distinct from the Nature above)."},
+  {id:'1c', q:"What is the Significance of Principles of Management?", type:'explain',
+    answer:"<p>The significance is in two folds.</p><ul><li>Adoption of management principles equips managers to handle numerous situations with proper policy implementation. Managers may embark on their managerial responsibilities.</li><li>Implementing management principles also helps in utilizing resources, which is likely to lead to efficient management. Management principles enable managers to influence and predict the outcome of choices.</li></ul>"},
+  {id:'1d', q:"What is Management Development?", type:'explain',
+    answer:"<p>Management Development is a process used to create effective managers. A manager is anyone who works between the executive and entry level personnel within an organization and helps those people perform their duties to ensure that the company realizes its goals. Management Development Programmes usually enable managers to enhance their existing skills such as resolving conflict and communicating with others. There are both internal and external management development programmes.</p>"},
+  {id:'1e', q:"Identify Two (2) Importance of Management Development.", type:'explain',
+    answer:"<ul><li>Management Development is important because it helps those who are new to management positions understand what the job entails and gain the necessary values, interpersonal skills, and knowledge.</li><li>It is also important for experienced managers because it teaches them new ideas and reminds them of other techniques.</li></ul>"},
+]},
+{ id:2, title:"Management Development, Continued", qs:[
+  {id:'2a', q:"Identify the Four Key Principles of Management Development.", type:'list',
+    items:["Knowledge, Skills & Ability Development","Personnel Process","Time Investment","Organized Process"]},
+  {id:'2b', q:"What are the Main Components of Management Development Programme? Itemize Six (6) Topics Each Component Programme Might Cover.", type:'sublist',
+    groups:[
+      {label:"Knowledge", items:["Company Business Model","Company Structure","Company Scope","Internal Policies/Codes","Labour Laws","Management Theories"]},
+      {label:"Skills", items:["Scheduling","Individual Performance Management","Hiring, Interviewing & Termination","Company Management","Motivation, Communication & Effective Presentation Techniques","Decision Making"]}
+    ]},
+  {id:'2c', q:"What are the Importance of Employee Training and Mention Six Reasons Why It Is Important for Employers to Initiate Training Programmes for Their Employees.", type:'explain',
+    answer:"<p>Training is important because it presents a good opportunity for employees to grow their knowledge base and improve their skills to become more effective in the workplace. Despite the cost of training for employees, it becomes an investment if they are consistent.</p><p><strong>Reasons for training employees</strong></p><ul><li>Improves Skills &amp; Knowledge</li><li>Satisfies the Recommendations of Performance Appraisal</li><li>Prepares Employees for Higher Responsibilities</li><li>Shows Employees Their Value</li><li>Tests the Efficiency of a New Performance Management System</li><li>Improves Job Performance &amp; Skills</li></ul>"},
+  {id:'2d', q:"Identify Five Basic Operations of a Manager.", type:'list',
+    items:["Setting Objectives","Organizing","Motivating Team","Developing People","Devising Systems of Management"]},
+  {id:'2e', q:"Specify the Management Concepts.", type:'list',
+    items:["Control","Staffing","Planning"]},
+]},
+{ id:3, title:"Management Styles & Levels", qs:[
+  {id:'3a', q:"Mention the Three Management Styles.", type:'list',
+    items:["Persuasive Management","Democratic Management","Laissez-faire Management"]},
+  {id:'3b', q:"Briefly Explain the Three Levels of Management.", type:'list',
+    items:["Low Level Management","Middle Level Management","Senior Management"]},
+  {id:'3c', q:"Highlight the Duties of a Manager.", type:'list',
+    items:["Acts as the middleman between upper management and employees.","Acts as the middleman between customers and the organization.","Teaches employees the skills to help them complete projects.","Hires employees.","Makes decisions concerning departmental problems.","Conducts performance reviews.","Extracts results and manages departmental projects."]},
+  {id:'3d', q:"Explain the Types of Manager.", type:'list',
+    items:["Top Managers","General Managers","Line Managers","Team Managers"]},
+  {id:'3e', q:"What are the Ways of Becoming a Successful Manager and Explain the Acronym SMART Goals?", type:'explain',
+    answer:"<p>Choose your concerned path. Get the required education for your industry. Get valuable professional experience. Set SMART Goals.</p><p><strong>S – Specific:</strong> The goal of becoming a manager must be clearly defined.<br><strong>M – Measurable:</strong> Measure your success.<br><strong>A – Actionable:</strong> Have frequent plans for the job.<br><strong>R – Relevant:</strong> The goal can be interesting once you get the required information.<br><strong>T – Time Based.</strong></p>"},
+]},
+{ id:4, title:"Manager Skills & Appraisal", qs:[
+  {id:'4a', q:"List and Explain the Essential Skills a Manager Must Possess.", type:'list',
+    items:["Leadership","Communication","Time Management","Reliability","Decisiveness","Expertise"],
+    note:"Managers must be responsible and able to encourage others to achieve organizational goals."},
+  {id:'4b', q:"Who is a Manager and What are the Functions of Management and State Its Importance?", type:'explain',
+    answer:"<p>A manager is someone who can lead, direct, and control operations and people within an organization without imposing authority.</p><p><strong>Functions of Management</strong></p><ul><li>Planning</li><li>Organizing</li><li>Staffing</li><li>Directing</li><li>Controlling</li></ul><p><strong>Importance</strong></p><p>As a manager, adequate knowledge of the various functions of management contributes to organizational success. This is a good measure of effectiveness.</p>"},
+  {id:'4c', q:"Explain the Different Ways to Conduct a Manager's Appraisal.", type:'list',
+    items:["Target Oriented Appraisal","360 Degree Evaluation","Behaviourally Anchored Rating Scale (BARS)","Future Assessment Appraisal","Cost Based Evaluation"]},
+  {id:'4d', q:"Itemize the Following Steps on How to Write a Manager's Appraisal.", type:'list',
+    items:["Collect all the essential files.","Go through compensation records and employee relations.","Gather additional feedback.","List the responsibilities of the manager.","Evaluate the productivity level of the department under the manager.","Create performance indicators.","Highlight areas for improvement."]},
+  {id:'4e', q:"What are the Six (6) Tips to Keep in Mind When Conducting an Appraisal for Employees?", type:'list',
+    items:["Use clear, positive, and quantifiable language.","Provide consistent feedback.","Make it a discussion.","Create an appraisal document.","Conduct self appraisal.","Maintain a positive tone."]},
+]},
+{ id:5, title:"Total Quality Management & Structure", qs:[
+  {id:'5a', q:"What is Total Quality Management and Mention Its Primary Elements?", type:'explain',
+    answer:"<p>A core definition of Total Quality Management (TQM) describes a management approach to long term success through customer satisfaction. In a TQM effort, all members of an organization participate in improving processes, products, services, and the culture in which they work.</p><p><strong>Primary Elements</strong></p><ul><li>Customer Focus</li><li>Total Employee Involvement</li><li>Process Centered</li><li>Integrated System</li><li>Strategic &amp; Systematic Approach</li><li>Continual Improvement</li><li>Fact Based Decision Making</li><li>Communication</li></ul>"},
+  {id:'5b', q:"Diagrammatically Illustrate the Examples of Total Quality Management System Strategies.", type:'diagram',
+    diagram:{circles:[
+      {pos:'center', text:'TQM', full:'TQM: Customer focus, Product design, SPC'},
+      {pos:'tl', text:'Six Sigma'},
+      {pos:'tr', text:'Lean manufacturing'},
+      {pos:'bl', text:'ISO 9001'},
+      {pos:'br', text:'MBNQA'}
+    ]}},
+  {id:'5c', q:"Mention the Implementation Strategies of Total Quality Management.", type:'list',
+    items:["TQM Element Approach","The Gurn Approach","The Original Model Approach","Japanese Total Quality Approach","Award Criteria Approach"]},
+  {id:'5d', q:"Itemize the Common Types of Organizational Structure.", type:'list',
+    items:["Functional Structure","Matrix Structure","Network Structure","Team Structure","Hierarchical Structure","Flat Structure"]},
+  {id:'5e', q:"Itemize the Basic Elements of Organizational Structure Design.", type:'list',
+    items:["Work Specialization","Departmentalization","Chain of Command","Span of Control","Centralization & Decentralization","Formalization"]},
+]},
+{ id:6, title:"Communication, Delegation & Decentralization", qs:[
+  {id:'6a', q:"How Can You Develop Effective Communication, Motivation and Self Awareness in an Organization?", type:'list',
+    items:["Consider your goals.","Evaluate your style.","Review your interactions.","Seek feedback."]},
+  {id:'6b', q:"List the Four Steps to Develop Skills.", type:'fillblank'},
+  {id:'6c', q:"What are the Two Important Aspects of Centralization and Decentralization?", type:'list',
+    items:["Placing decision making authority at the higher levels of management (Centralization).","The degree of decision making power delegated to the lower levels (Decentralization)."]},
+  {id:'6d', q:"What are the Factors in Determining the Degree of Decentralization?", type:'list',
+    items:["Significance/Importance of the Decision","Size of the Enterprise","Attitude and Philosophy of Management","Control Techniques","Capability of Executives","External Environmental Influence"]},
+  {id:'6e', q:"What are the Three Primary Reasons Which Deter a Manager from Delegating Tasks?", type:'list',
+    items:["Fear of Losing Power","Personal Attitude Which Stops the Manager from Delegating","Inability to Direct People Effectively"]},
+]},
+];
+
+const ALL_Q = SETS.flatMap(s => s.qs.map(q => ({...q, setId:s.id, setTitle:s.title})));
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let userName = "";
+let currentMode = 'test';
+let currentSetId = null;
+let currentIndex = 0;
+let currentSetQueue = [];
+let results = {}; // qid -> {status:'correct'|'wrong'|'skip', chosen:[...] }
+let reviewOrigin = 'topics';
+
+function startApp(){
+  const val = document.getElementById('nameInput').value.trim();
+  if(!val){
+    document.getElementById('nameError').style.display = 'block';
+    document.getElementById('nameInput').focus();
+    return;
+  }
+  document.getElementById('nameError').style.display = 'none';
+  userName = val;
+  switchScreen('modeSelect');
+}
+
+function selectMode(m){
+  currentMode = m;
+  renderTopics();
+  switchScreen('topics');
+}
+
+function backToHome(){
+  switchScreen('home');
+}
+
+function switchScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  results = {};
+  switchScreen('home');
+}
+
+/* ---------------- Topics ---------------- */
+function renderTopics(){
+  document.getElementById('greetName').textContent = "Welcome, " + userName.split(' ')[0];
+  document.getElementById('modeHint').textContent = currentMode === 'study'
+    ? "Study Mode — flip through each answer, no typing required."
+    : "Test Mode — type every answer from memory, then reveal to check.";
+  const list = document.getElementById('topicList');
+  list.innerHTML = '';
+  SETS.forEach(s=>{
+    const done = s.qs.filter(q=>results[q.id]).length;
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.onclick = ()=>openSet(s.id);
+    card.innerHTML = `
+      <div class="t-left">
+        <div class="t-num">SET ${s.id}</div>
+        <div class="t-name">${s.title}</div>
+      </div>
+      <div class="t-right">${done}/${s.qs.length}<br>done</div>`;
+    list.appendChild(card);
+  });
+  const totalDone = ALL_Q.filter(q=>results[q.id]).length;
+  document.getElementById('overallProg').textContent = totalDone + " / " + ALL_Q.length + " done";
+}
+
+function openSet(id){
+  currentSetId = id;
+  currentSetQueue = SETS.find(s=>s.id===id).qs;
+  currentIndex = 0;
+  switchScreen('quiz');
+  renderQuestion();
+}
+
+function exitToTopics(){
+  renderTopics();
+  switchScreen('topics');
+}
+
+/* ---------------- Quiz rendering ---------------- */
+function renderQuestion(){
+  const q = currentSetQueue[currentIndex];
+  document.getElementById('quizProg').textContent = `Q${currentIndex+1} of ${currentSetQueue.length} · ${currentMode==='study'?'Study':'Test'} Mode`;
+  document.getElementById('quizBar').style.width = ((currentIndex)/currentSetQueue.length*100) + "%";
+
+  const body = document.getElementById('qbody');
+  const bottom = document.getElementById('qbottom');
+  body.innerHTML = '';
+  bottom.innerHTML = '';
+
+  const kicker = document.createElement('div');
+  kicker.className = 'qkicker';
+  kicker.textContent = q.id.toUpperCase() + " · " + typeLabel(q.type);
+  body.appendChild(kicker);
+
+  const qt = document.createElement('div');
+  qt.className = 'qtext';
+  qt.textContent = q.q;
+  body.appendChild(qt);
+
+  if(q.note){
+    const n = document.createElement('div');
+    n.className = 'qnote';
+    n.textContent = q.note;
+    body.appendChild(n);
+  }
+
+  if(q.type === 'list') (currentMode==='study' ? renderListStudy(q, body, bottom) : renderListQ(q, body, bottom));
+  else if(q.type === 'sublist') (currentMode==='study' ? renderSublistStudy(q, body, bottom) : renderSublistQ(q, body, bottom));
+  else if(q.type === 'explain') renderExplainQ(q, body, bottom);
+  else if(q.type === 'diagram') (currentMode==='study' ? renderDiagramStudy(q, body, bottom) : renderDiagramTest(q, body, bottom));
+  else if(q.type === 'fillblank') renderFillblankQ(q, body, bottom);
+}
+
+function typeLabel(t){
+  return {list:'Recall the list', sublist:'Two-part list', explain:'Recall', diagram:'Diagram', fillblank:'Open — no key provided'}[t] || t;
+}
+
+/* ---- List: typed recall, then reveal ---- */
+function renderListQ(q, body, bottom){
+  renderTypedList(q.items, body, bottom, (matched, correctAll, chosen)=>{
+    results[q.id] = {status: correctAll?'correct':'wrong', chosen, correct:q.items};
+    addNextButton(bottom, true);
+  });
+}
+
+function renderTypedList(items, body, bottom, onDone){
+  const wrap = document.createElement('div');
+  wrap.className = 'slots';
+  const inputs = [];
+  items.forEach((_,i)=>{
+    const row = document.createElement('div');
+    row.className = 'qinput-row';
+    const numSpan = document.createElement('span');
+    numSpan.className = 'num';
+    numSpan.textContent = (i+1) + '.';
+    row.appendChild(numSpan);
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'qinput';
+    inp.placeholder = 'Type your answer';
+    row.appendChild(inp);
+    wrap.appendChild(row);
+    inputs.push(inp);
+  });
+  body.appendChild(wrap);
+
+  bottom.innerHTML = '';
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-navy';
+  btn.style.width = '100%';
+  btn.textContent = 'Reveal & Check';
+  btn.onclick = ()=>{
+    const chosen = inputs.map(inp=>inp.value.trim());
+    if(chosen.some(v=>!v)){
+      showPopup('Fill in every box before revealing.');
+      return;
+    }
+    const pool = items.slice();
+    const matched = chosen.map(val=>{
+      if(!val) return null;
+      const idx = pool.findIndex(c => isMatch(val, c));
+      if(idx===-1) return null;
+      const m = pool[idx];
+      pool.splice(idx,1);
+      return m;
+    });
+    const missed = pool.slice();
+    let missedPointer = 0;
+    inputs.forEach((inp,i)=>{
+      inp.disabled = true;
+      if(matched[i]){
+        inp.classList.add('correct');
+      } else {
+        inp.classList.add('wrong');
+        inp.value = missed[missedPointer] !== undefined ? missed[missedPointer] : chosen[i];
+        missedPointer++;
+      }
+    });
+    const correctAll = matched.every(m=>m!==null) && missed.length===0;
+    const fb = document.createElement('div');
+    fb.className = 'feedback ' + (correctAll ? 'correct' : 'wrong');
+    fb.textContent = correctAll ? '✓ All correct.' : 'Wrong ones swapped for the correct answer below.';
+    bottom.prepend(fb);
+    btn.style.display = 'none';
+    onDone(matched, correctAll, chosen);
+  };
+  bottom.appendChild(btn);
+}
+
+/* ---- Study mode: flashcard reveal, no typing ---- */
+function renderListStudy(q, body, bottom){
+  const answerHtml = '<ul>' + q.items.map(i=>`<li>${i}</li>`).join('') + '</ul>';
+  renderExplainQ({...q, answer: answerHtml}, body, bottom);
+}
+
+function renderSublistStudy(q, body, bottom){
+  const answerHtml = q.groups.map(g=>
+    `<p><strong>${g.label}</strong></p><ul>${g.items.map(i=>`<li>${i}</li>`).join('')}</ul>`
+  ).join('');
+  renderExplainQ({...q, answer: answerHtml}, body, bottom);
+}
+
+/* ---- Sublist (2b) ---- */
+function renderSublistQ(q, body, bottom){
+  let groupIdx = 0;
+  const subResults = [];
+
+  function renderGroup(){
+    body.querySelectorAll('.slots,.group-label').forEach(e=>e.remove());
+    const g = q.groups[groupIdx];
+    const label = document.createElement('div');
+    label.className = 'group-label qnote';
+    label.textContent = `Part ${groupIdx+1} of ${q.groups.length}: ${g.label}`;
+    body.appendChild(label);
+    bottom.innerHTML = '';
+    renderTypedList(g.items, body, bottom, (matched, correctAll, chosen)=>{
+      subResults.push({label:g.label, correct:correctAll, chosen, correctItems:g.items});
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn btn-navy';
+      nextBtn.style.width = '100%';
+      nextBtn.style.marginTop = '10px';
+      nextBtn.textContent = groupIdx < q.groups.length-1 ? 'Next Part →' : 'Continue →';
+      nextBtn.onclick = ()=>{
+        groupIdx++;
+        if(groupIdx < q.groups.length){
+          renderGroup();
+        } else {
+          const allCorrect = subResults.every(r=>r.correct);
+          results[q.id] = {status: allCorrect?'correct':'wrong', subResults};
+          goNext();
+        }
+      };
+      bottom.appendChild(nextBtn);
+    });
+  }
+  renderGroup();
+}
+
+/* ---- Explain / flashcard recall ---- */
+function renderExplainQ(q, body, bottom){
+  const card = document.createElement('div');
+  card.className = 'card-flip';
+  card.innerHTML = `<div style="color:#8b8ea6;font-size:13px;">Recall the answer in your head, then reveal it.</div>`;
+  body.appendChild(card);
+
+  const revealBtn = document.createElement('button');
+  revealBtn.className = 'btn btn-gold';
+  revealBtn.style.width = '100%';
+  revealBtn.style.marginTop = '16px';
+  revealBtn.textContent = 'Reveal Answer';
+  body.appendChild(revealBtn);
+
+  revealBtn.onclick = ()=>{
+    card.innerHTML = `<div class="answer-html">${q.answer}</div>`;
+    revealBtn.remove();
+    const sg = document.createElement('div');
+    sg.className = 'selfgrade';
+    sg.innerHTML = `<button class="sg-bad" id="sgBad">Need Review</button><button class="sg-good" id="sgGood">Got It</button>`;
+    bottom.appendChild(sg);
+    document.getElementById('sgGood').onclick = ()=>{ results[q.id]={status:'correct'}; sg.remove(); addNextButton(bottom,true); };
+    document.getElementById('sgBad').onclick = ()=>{ results[q.id]={status:'wrong'}; sg.remove(); addNextButton(bottom,true); };
+  };
+}
+
+/* ---- Diagram: tap-to-place (test mode) + reveal (study mode) ---- */
+function diagramPosLabel(pos){
+  return {center:'Center', tl:'Top left', tr:'Top right', bl:'Bottom left', br:'Bottom right'}[pos] || pos;
+}
+
+function diagramAnswerHtml(q){
+  const byPos = {};
+  q.diagram.circles.forEach(c=>byPos[c.pos]=c);
+  const cell = (pos)=>`<div class="dcircle ${pos} filled">${byPos[pos].full || byPos[pos].text}</div>`;
+  return `<div class="diagram-board static">${cell('center')}${cell('tl')}${cell('tr')}${cell('bl')}${cell('br')}</div>`;
+}
+
+function renderDiagramStudy(q, body, bottom){
+  const card = document.createElement('div');
+  card.className = 'card-flip';
+  card.innerHTML = `<div style="color:#8b8ea6;font-size:13px;margin-bottom:14px;">Study how the diagram fits together, then continue.</div>${diagramAnswerHtml(q)}`;
+  body.appendChild(card);
+
+  bottom.innerHTML = '';
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-gold';
+  btn.style.width = '100%';
+  btn.textContent = 'Got It — Continue';
+  btn.onclick = ()=>{
+    results[q.id] = {status:'correct'};
+    btn.remove();
+    addNextButton(bottom, true);
+  };
+  bottom.appendChild(btn);
+}
+
+function renderDiagramTest(q, body, bottom){
+  const circlesData = q.diagram.circles;
+  const shuffledLabels = shuffle(circlesData.map(c=>({
+    value: c.full || c.text,
+    match: c.text.toLowerCase()
+  })));
+
+  const wrap = document.createElement('div');
+  wrap.className = 'diagram-widget';
+  wrap.innerHTML = `<div class="diagram-board">
+    ${circlesData.map(c=>`<div class="dcircle ${c.pos}" data-pos="${c.pos}" data-answer="${c.text.toLowerCase()}"><span class="dplaceholder">${diagramPosLabel(c.pos)}</span></div>`).join('')}
+  </div>
+  <p class="dhint">Drag each label into the circle it belongs in. Tap a filled circle to clear it.</p>
+  <div class="diagram-bank"></div>`;
+  body.appendChild(wrap);
+
+  const bankEl = wrap.querySelector('.diagram-bank');
+  const circleEls = Array.from(wrap.querySelectorAll('.dcircle'));
+  const chipEls = shuffledLabels.map(l=>{
+    const chip = document.createElement('div');
+    chip.className = 'dchip';
+    chip.textContent = l.value;
+    chip.dataset.value = l.value;
+    bankEl.appendChild(chip);
+    return chip;
+  });
+
+  function clearCircle(circle){
+    const prevValue = circle.dataset.filledValue;
+    if(prevValue){
+      const prevChip = chipEls.find(c=>c.dataset.value===prevValue);
+      if(prevChip) prevChip.classList.remove('used');
+    }
+    circle.innerHTML = `<span class="dplaceholder">${diagramPosLabel(circle.dataset.pos)}</span>`;
+    circle.classList.remove('filled','correct','wrong');
+    delete circle.dataset.filledValue;
+  }
+
+  function placeInCircle(circle, chip){
+    const prevValue = circle.dataset.filledValue;
+    if(prevValue){
+      const prevChip = chipEls.find(c=>c.dataset.value===prevValue);
+      if(prevChip) prevChip.classList.remove('used');
+    }
+    circle.textContent = chip.dataset.value;
+    circle.dataset.filledValue = chip.dataset.value;
+    circle.classList.add('filled');
+    circle.classList.remove('correct','wrong');
+    chip.classList.add('used');
+  }
+
+  circleEls.forEach(circle=>{
+    circle.addEventListener('click', ()=>{
+      if(circle.dataset.justDropped){ delete circle.dataset.justDropped; return; }
+      if(circle.classList.contains('filled')) clearCircle(circle);
+    });
+  });
+
+  let ghost = null, draggingChip = null;
+
+  chipEls.forEach(chip=>{
+    chip.style.touchAction = 'none';
+
+    chip.addEventListener('pointerdown', (e)=>{
+      if(chip.classList.contains('used')) return;
+      e.preventDefault();
+      draggingChip = chip;
+      chip.classList.add('dragging');
+      ghost = chip.cloneNode(true);
+      ghost.className = 'dchip dchip-ghost';
+      ghost.style.left = e.clientX + 'px';
+      ghost.style.top = e.clientY + 'px';
+      document.body.appendChild(ghost);
+      chip.setPointerCapture(e.pointerId);
+    });
+
+    chip.addEventListener('pointermove', (e)=>{
+      if(draggingChip !== chip || !ghost) return;
+      ghost.style.left = e.clientX + 'px';
+      ghost.style.top = e.clientY + 'px';
+      circleEls.forEach(c=>c.classList.remove('dragover'));
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const circle = el && el.closest('.dcircle');
+      if(circle) circle.classList.add('dragover');
+    });
+
+    function endDrag(e){
+      if(draggingChip !== chip) return;
+      circleEls.forEach(c=>c.classList.remove('dragover'));
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const circle = el && el.closest('.dcircle');
+      if(circle){
+        placeInCircle(circle, chip);
+        circle.dataset.justDropped = '1';
+      }
+      if(ghost){ ghost.remove(); ghost = null; }
+      chip.classList.remove('dragging');
+      draggingChip = null;
+    }
+    chip.addEventListener('pointerup', endDrag);
+    chip.addEventListener('pointercancel', endDrag);
+  });
+
+  bottom.innerHTML = '';
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-navy';
+  btn.style.width = '100%';
+  btn.textContent = 'Check Diagram';
+  btn.onclick = ()=>{
+    const circleEls2 = wrap.querySelectorAll('.dcircle');
+    let allFilled = true, allCorrect = true;
+    circleEls2.forEach(circle=>{
+      const filled = (circle.dataset.filledValue || '').toLowerCase();
+      if(!filled){ allFilled = false; return; }
+      const ans = circle.dataset.answer;
+      const ok = filled.includes(ans) || ans.includes(filled.split(':')[0].trim());
+      circle.classList.remove('correct','wrong');
+      circle.classList.add(ok ? 'correct' : 'wrong');
+      if(!ok) allCorrect = false;
+    });
+    if(!allFilled){
+      showPopup('Fill in every circle first.');
+      return;
+    }
+    const fb = document.createElement('div');
+    fb.className = 'feedback ' + (allCorrect ? 'correct' : 'wrong');
+    fb.textContent = allCorrect ? '✓ All correct.' : 'Some circles are off — check the highlighted ones.';
+    bottom.prepend(fb);
+    btn.style.display = 'none';
+    results[q.id] = {status: allCorrect ? 'correct' : 'wrong'};
+    addNextButton(bottom, true);
+  };
+  bottom.appendChild(btn);
+}
+
+/* ---- Fill-in-blank with no source answer ---- */
+function renderFillblankQ(q, body, bottom){
+  const note = document.createElement('div');
+  note.className = 'qnote';
+  note.textContent = "The original material left this answer blank — no key was given. Confirm the four steps with your lecturer, then note them here for your own revision.";
+  body.appendChild(note);
+  const ta = document.createElement('textarea');
+  ta.placeholder = "(i)\n(ii)\n(iii)\n(iv)";
+  ta.style.cssText = "width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;";
+  body.appendChild(ta);
+  results[q.id] = {status:'skip', note:'no answer key in source'};
+  addNextButton(bottom);
+}
+
+function addNextButton(bottom, alreadyHasFeedback){
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-navy';
+  btn.style.width = '100%';
+  if(!alreadyHasFeedback) btn.style.marginTop = '10px';
+  btn.textContent = currentIndex < currentSetQueue.length-1 ? 'Next Question →' : 'Finish Set →';
+  btn.onclick = goNext;
+  bottom.appendChild(btn);
+}
+
+function goNext(){
+  if(currentIndex < currentSetQueue.length - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    const totalDone = ALL_Q.filter(q=>results[q.id]).length;
+    if(totalDone >= ALL_Q.length){ showResults(); }
+    else { exitToTopics(); }
+  }
+}
+
+/* ---------------- Results / Review ---------------- */
+function showResults(){
+  const scored = ALL_Q.filter(q=>results[q.id] && results[q.id].status!=='skip');
+  const correctCount = scored.filter(q=>results[q.id].status==='correct').length;
+  document.getElementById('scoreNum').textContent = correctCount + '/' + scored.length;
+  const pct = scored.length ? (correctCount/scored.length*100) : 0;
+  let band;
+  if(pct>=85) band = "Exam-ready. This is exactly what your lecturer expects on paper.";
+  else if(pct>=60) band = "Solid grasp — revisit the ones you missed before the exam.";
+  else band = "Keep drilling — run through each set again, question by question.";
+  document.getElementById('scoreBand').textContent = band;
+  switchScreen('results');
+}
+
+function showReview(origin){
+  reviewOrigin = origin || 'topics';
+  document.getElementById('reviewBackBtn').textContent = reviewOrigin === 'results' ? '← Score' : '← Sets';
+
+  const header = document.getElementById('reviewHeader');
+  const totalDone = ALL_Q.filter(q=>results[q.id]).length;
+  const scoredDone = ALL_Q.filter(q=>results[q.id] && results[q.id].status!=='skip');
+  const correctDone = scoredDone.filter(q=>results[q.id].status==='correct').length;
+  let barsHtml = SETS.map(s=>{
+    const done = s.qs.filter(q=>results[q.id]).length;
+    const pct = Math.round(done/s.qs.length*100);
+    return `<div class="pbar-row">
+      <div class="pname">Set ${s.id} · ${s.title}</div>
+      <div class="pbar-track"><div class="pbar-fill" style="width:${pct}%;"></div></div>
+      <div class="pcount">${done}/${s.qs.length}</div>
+    </div>`;
+  }).join('');
+  header.innerHTML = `
+    <div class="progress-header">
+      <div class="pct">${totalDone}/${ALL_Q.length}</div>
+      <div class="plabel">QUESTIONS ATTEMPTED · ${correctDone}/${scoredDone.length} CORRECT SO FAR</div>
+      <div class="progress-bars">${barsHtml}</div>
+    </div>`;
+
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  ALL_Q.forEach(q=>{
+    const r = results[q.id];
+    const status = r ? r.status : 'notstarted';
+    const div = document.createElement('div');
+    div.className = 'rev-item ' + status;
+    let ansHtml = '';
+    if(q.type==='list') ansHtml = q.items.join(', ');
+    else if(q.type==='sublist') ansHtml = q.groups.map(g=>`<strong>${g.label}:</strong> ${g.items.join(', ')}`).join('<br>');
+    else if(q.type==='explain') ansHtml = q.answer;
+    else if(q.type==='diagram') ansHtml = diagramAnswerHtml(q);
+    else if(q.type==='fillblank') ansHtml = 'No answer key given in source material.';
+    const statusLabel = {correct:'Correct', wrong:'Wrong', skip:'Skipped', notstarted:'Not started'}[status];
+    div.innerHTML = `<span class="rev-status ${status}">${statusLabel}</span>
+      <div class="rq">${q.id.toUpperCase()} · ${q.setTitle}</div>
+      <div class="rtext">${q.q}</div>
+      <div class="rans">${ansHtml}</div>`;
+    list.appendChild(div);
+  });
+  switchScreen('review');
+}
+
+function reviewBack(){
+  if(reviewOrigin === 'results') showResults();
+  else exitToTopics();
+}
+
+function showPopup(msg){
+  document.getElementById('popupMsg').textContent = msg;
+  document.getElementById('popupOverlay').classList.add('active');
+}
+function closePopup(){
+  document.getElementById('popupOverlay').classList.remove('active');
+}
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape' || e.key === 'Enter'){
+    const overlay = document.getElementById('popupOverlay');
+    if(overlay && overlay.classList.contains('active')) closePopup();
+  }
+});
+
+/* ---------------- Utils ---------------- */
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function normalizeStr(s){
+  return s.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
+}
+function isMatch(typed, correct){
+  const t = normalizeStr(typed);
+  const c = normalizeStr(correct);
+  if(!t) return false;
+  if(t === c) return true;
+  if(t.length>=4 && (c.includes(t) || t.includes(c))) return true;
+  const tWords = t.split(' ').filter(w=>w.length>2);
+  const cWords = c.split(' ').filter(w=>w.length>2);
+  if(tWords.length===0 || cWords.length===0) return false;
+  const overlap = tWords.filter(w=>cWords.includes(w)).length;
+  const ratio = overlap / Math.max(tWords.length, cWords.length);
+  return ratio >= 0.5;
+}
+</script>
+</body>
+</html>
